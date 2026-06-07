@@ -1,0 +1,50 @@
+html {
+    --bg-color: #baa89b;
+    --darker-color: #402e32;
+    background-color: var(--bg-color);
+}
+.content {
+    color: var(--darker-color);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    /* justify-content: center; */
+    height: 100%;
+}
+
+form#controls {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 3;
+
+
+    label, input, button {
+        display: flex;
+    }
+}
+
+div#results {
+    display: flex;
+    min-height: 40em;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content: space-between; */
+}
+
+details.villager {
+    min-width: 50em;
+    display: flex;
+
+    summary {
+        text-align: center;
+    }
+
+    ul {
+        padding: 5px;
+        
+        li {
+            padding: 3px;
+        }
+    }
+}
+

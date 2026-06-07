@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="description" content="Bundt's Hollow: REPLACETHIS" />
+  <title>REPLACETHIS</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <div class="content">
+        <form id="controls">
+            <label for="num-villagers">number of villagers</label>
+            <input name="num-villagers" id="num-villagers" type="number" min="1" max="100" value="1">
+            <button type="button" id="generate">generate</button>
+            <button type="button" id="clear">clear</button>
+        </form>
+        <div id="results"></div>
+        <div id="etc">
+            <p>made by <a href="https://swizzard.pizza" title="it me">sam raker</a>.</p>
+            <p>names sourced from a list of 1870 births in nebraska courtesy of <a href="https://www.familysearch.org/" title="they might be mormon?" target="_blank">familysearch.org</a>.</p>
+        </div>
+    </div>
+    <template id="villager">
+        <details class="villager">
+            <summary></summary>
+            <ul>
+                <li><b>description</b>: <span class="v-description"></span></li>
+                <li><b>sphere</b>: <span class="v-sphere"></span></li>
+                <li><b>age</b>: <span class="v-age"></span></li>
+                <li><b>gender</b>: <span class="v-gender"></span></li>
+            </ul>
+        </details>
+    </template>
+    <script type="text/javascript" src="./index.js"></script>
+</body>
+
+</html>
