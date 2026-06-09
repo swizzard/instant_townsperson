@@ -4,7 +4,8 @@ class VillagerGenerator {
         console.log(`${this.names['men'].length} men's names, ${this.names['women'].length} women's names, ${this.names['last'].length} last names`);
     }
     genVillager() {
-        const [suit, value] = this._randSuitValue();
+        const r = Math.random();
+        const [suit, value] = this._randSuitValue(r);
         return this.toVillager(suit, value);
     }
     genVillagers(count) {
@@ -19,9 +20,12 @@ class VillagerGenerator {
         const names = await resp.json();
         return new VillagerGenerator(names);
     }
-    _randSuitValue() {
-        const raw = Math.random() * 4; 
-        return [Math.floor(raw), Math.floor((raw % 1) * 13)]
+    _mulRem(v, mul, rem) {
+        const raw = v * mul;
+        return [Math.floor(raw), Math.floor((raw % 1) * rem)]
+    }
+    _randSuitValue(v) {
+        return this._mulRem(v, 4, 13)
     }
     toVillager(n_suit, n_value) {
         let age, description, dsc, gender, name, sphere;
@@ -102,10 +106,10 @@ class VillagerGenerator {
         } else if (age === 'teen') {
             dsc = `a teen ${gender === 'woman' ? 'girl' : 'boy'}`;
         } else {
-            dsc = `a ${gender} in their ${age}`;
+            dsc = `a ${gender} in ${gender === 'woman' ? 'her': 'his'} ${age}`;
         };
         name = this.genName(gender);
-        description = `${name}, ${dsc}, from ${sphere}`;
+        description = `${dsc}, from ${sphere}`;
         return {age, description, gender, name, sphere};
     }
 
